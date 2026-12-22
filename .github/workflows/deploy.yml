@@ -35,10 +35,10 @@ jobs:
           channel: "stable"
 
       - name: Install Flet
-        run: pip install "flet[all]"
+        run: pip install flet flet-cli flet-web
 
       - name: Build Flet Web App
-        run: flet build web --yes --verbose --base-url /${{ github.event.repository.name }}/
+        run: flet build web --yes --base-url /${{ github.event.repository.name }}/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
